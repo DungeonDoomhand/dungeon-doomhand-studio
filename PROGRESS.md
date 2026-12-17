@@ -94,3 +94,10 @@ Confirmed gap 2 directly: the user does the `/guides/` update by hand, working w
 (a) richer prose in the one short session-entry recap, same structural format as the existing 3, or
 (b) start bundling the current Darshore chapter into its own full campaign book like these two, via the other pipeline.
 (b) is a much bigger, separate job than what's in flight. Asked the user which one before building either — too consequential a fork to guess on a live, public page.
+
+User chose: richer session recap, same short format. Drafted the "4. Wormroad Exodus" recap paragraph from the real session JSON (`Website-Queue/Skulls-of-Power-2026-12-16_info.json`) — ready to review, not yet written to the live page. Checked the real channel directly (vidIQ, all privacy statuses): nothing from the 2026-12-15/16 session is on YouTube yet, confirming the real blocker is the YouTube-upload gap, not this page.
+
+## Phase 2, step 3 — YouTube OAuth confirmed, building the real upload step (in progress, 2026-12-17)
+User completed the Google Cloud OAuth setup. Verified directly (not just taken on word): `credentials_entity` in n8n's Postgres now has a `YouTube account` row, type `youTubeOAuth2Api`, id `uwipcv6puJZ3aJpk` — alongside the 7 found earlier. (This confirms the credential object exists; it doesn't by itself prove the OAuth token is live — that gets tested as part of building the real upload step below.)
+
+No n8n MCP connector (still 404/unreachable — confirmed again this session). Will not write new workflow JSON directly into `workflow_entity` via raw SQL — too easy to corrupt a live, working automation chain with no validation and no undo. Checked instead whether n8n's own REST API is usable: `GET http://localhost:5678/api/v1/workflows` → `401`, meaning the Public API is enabled and reachable, just needs an API key. That's the safe way to build DD-06 (new workflow, validated by n8n itself, same as using the UI). Asked the user to generate one (Settings → n8n API → Create an API Key) and save it to a local file on doomhand-hq rather than paste it in chat, per the directive's "never expose API keys in logs or prompts."
