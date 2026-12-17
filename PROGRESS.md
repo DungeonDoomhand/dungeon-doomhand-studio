@@ -41,6 +41,26 @@ Read `04-watcher.py` and the real show folders on the Razer before building anyt
 
 Conclusion: most of the 53-section directive is already implemented and working well. Building the ~23 remaining generic skills as planned would duplicate a system that already does this. Stopped here for user direction instead of proceeding into a redundant Phase 2 — see open questions.
 
+## Phase 2, step 1 — mapped the real n8n pipeline (complete, 2026-12-17)
+Read the actual `workflow_entity` rows in `doomhand_windows_starter`'s Postgres, not just Docker metadata — the real architecture:
+
+**5 active workflows, chained by `executeWorkflow`:**
+- `DD-01 Descript Intake` — the watcher's target. Uploads to Descript, creates the project, hands off to DD-02.
+- `DD-02 Edit Episode (Descript)` — the core editorial engine. Claude picks scenes from the transcript, Gemini independently reviews the cut, Claude's plan wins ties (matches directive §5 exactly). Drives Descript's Underlord for the actual edit + audio pass. Branches into campaign-guide generation (ChatGPT writes it, an image model draws panels, a vision check can trigger a redraw) and a captionless render. Ends by calling DD-03 twice — once for the edited episode, once for the original livestream, matching §9's "treat the livestream as its own package" — and DD-04 once.
+- `DD-03 YouTube Pack (Note + Thumbnail)` — writes the actual `*_YOUTUBE.md`. Claude drafts title/description/chapters/tags/pinned comment/end-screen text from the final transcript + real vidIQ numbers + the channel's actual recent uploads (scraped from a YouTube page's internal JSON, not the official API — fragile if YouTube changes that page). ChatGPT reviews it against ranking factors; Claude's draft ships either way.
+- `DD-04 Opus Clips -> Social` — sends the episode to OpusClip, waits for candidate clips, Claude ranks/picks the best ones, writes per-platform copy, schedules the post through OpusClip's own API. Already has a "Dry Run?" switch built in.
+- `DD-05 Guide Pages -> Website Queue` — turns the finished guide HTML into page images + an info.json in `Website-Queue`, on an hourly trigger. **Stops there.** No node anywhere calls WordPress.
+
+**Read the actual Claude prompt (`Build SEO Request` in DD-03) in full.** It's well-built: real vidIQ numbers (not invented), an explicit "96% of viewers are new" instruction, an honesty constraint, anti-self-cannibalization logic for watch-next picks, a chapters spec that already matches directive §29 almost word for word. Close to the directive already, not something that needs a rewrite — matches §26/27/29/30 well. Looser on cards (§31, not present — arguably fine, a mostly-retired YouTube feature) and end-screens (§32 — one free-text field, not a structured per-element plan, though the real output was already well-structured anyway).
+
+**Confirmed gaps (verified, not guessed):**
+1. **No YouTube upload/publish step exists anywhere.** No YouTube credential in n8n at all. Every `*_YOUTUBE.md` ends in a manual YouTube Studio checklist for a human. This is the exact, scoped version of "I also want it to post to YouTube."
+2. **The website-publish step looks manual too.** Two WordPress credentials are saved in n8n ("Wordpress account", "Wordpress account 2") but no node in any of the 5 active workflows calls them. DD-05 stops at local files. The live `dungeondoomhand.com/guides/` update verified earlier was very likely done by hand from Website-Queue's files — needs confirming with the user.
+3. No step applies the directive's §41-44 weighted QC scoring before a pack is considered done — there's a qualitative ChatGPT review, not the structured rubric.
+4. No model ever escalates mid-pipeline (see `model-registry.md`) — single-tier Sonnet throughout. Cost-good, but no safety net for a weak result.
+
+Cleaned up two scratch files left on doomhand-hq during inspection (`11-LOGS/_inspect-*.txt`) — deleted.
+
 ## Phase 2 — Next (redirected, pending user decision)
 The original plan (build ~23 generic skills, run a fresh §51 test) is on hold given Phase 1.5. Candidate roles for this project, not yet chosen by the user:
 - QC/safety-net: review what the existing pipeline already produced against the directive's §41-44 scoring rubric before it goes live — a real check, nothing duplicated.
@@ -48,9 +68,17 @@ The original plan (build ~23 generic skills, run a fresh §51 test) is on hold g
 - Documentation only: stop building, just document what exists end-to-end.
 - Something else the user has in mind.
 
-## Open questions for the user
-1. Given Phase 1.5, what should this Claude Code project's role actually be — QC/safety-net on existing output, gap-filling only, documentation only, or something else?
-2. The 2026-12-16 Skulls of Power + Let's Talk Lore run already produced everything master directive §51 asks for (7 edited videos, 9 YouTube packages, 9 thumbnails). OK to treat that as the test pass and QC it, instead of spending budget running a new recording through new skills?
-3. What should happen with the disabled IFTTT applet — leave off, re-enable as-is, or rebuild it? (The existing pipeline already auto-schedules cross-posts for Shorts via OpusClip — this applet may be redundant.)
-4. The `agothdoomhandtheskullsofpower.wpcomstaging.com` and `agothdoomhand.wordpress.com` WordPress.com sites look stale/unused (untouched since 2023) — still needed, or safe to ignore?
-5. `doomhand-setup-n8n-1` is a broken, crash-looping leftover (5,902 restarts) burning disk/CPU for nothing but not endangering anything. Recommend leaving it alone unless you want it stopped or diagnosed — your call, not urgent.
+## User direction (2026-12-17)
+Answered the Phase 1.5 open questions:
+1. **Project role**: make the existing pipeline function flawlessly, start to finish. Know which approach costs less and uses less Claude (and other models/tools) at each step. Add real YouTube posting. Make sure the master directive's actual content drives the real automation at every relevant step — not just referenced in this repo, but actually checked against what the live n8n nodes do.
+2. **Test pass**: run a genuinely new recording through the real pipeline — not a QC pass over the 12-16 run.
+3. **IFTTT**: rebuild the disabled applet properly.
+4. **Stale WordPress.com sites**: ignore, not needed.
+5. `doomhand-setup-n8n-1` cleanup: not addressed yet, still just sitting there, harmless.
+
+## Phase 2 plan
+1. Inspect the real n8n workflow(s) inside `doomhand_windows_starter` — node list, which model (Claude/Opus/ChatGPT/vidIQ/OpusClip) each step actually calls, and where each step's real prompt text lives. Makes cost/model choice visible and lets the master directive be checked against what's really running, not just this repo's copy of it.
+2. Reconcile: patch any node prompt that conflicts with or falls short of the master directive, in place, without breaking what already works. Back up the workflow before editing it.
+3. Rebuild the disabled IFTTT applet (trigger: new YouTube upload → cross-post to platforms OpusClip doesn't already cover).
+4. Add real YouTube long-form publish automation. Current gap: the `*_YOUTUBE.md` packs for episodes/livestreams/highlights end in a manual YouTube-Studio checklist for a human to execute (Shorts already auto-post via OpusClip, that part's not a gap). Assumption until told otherwise: keep an explicit per-video go-ahead gate before anything actually goes live publicly — will flag this plainly before building it, since it's a reversal of the "never auto-publish" default.
+5. Run one genuinely new recording through the real, now-hardened pipeline start to finish as the actual test pass. Report what it cost and which model ran at each step.
