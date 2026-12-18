@@ -8,6 +8,18 @@ This brief supersedes the earlier, much narrower instruction from the same day (
 
 Given CLAUDE.md's standing safety gates (no publishing/scheduling live changes, no spending money, no fabricated verification — all without explicit per-action go-ahead) and the brief's own section 22 ("request approval before... publishing major production changes"), Phases 1–2 (research + audit) ran as open-ended autonomous work. For Phase 4+, I asked the user two clarifying questions (which reference model to anchor on; how far to go on the live site without further check-ins) — **answered 2026-12-18: "Critical Role" as the organizing model, and "Full rebuild, go."** That authorizes Phase 4+ structural/visual changes to the live site without a stop-and-ask checkpoint. The only standing exceptions (per CLAUDE.md, unchanged) are: never spend money, never send real email to subscribers, never touch external social accounts, and never claim something is verified without checking — each of those still needs separate explicit go-ahead when it comes up.
 
+## PENDING — things only Spencer can decide (answer whenever; work continues in the meantime)
+
+1. **Turn the newsletter-send toggle on?** (Phase 11) The one action that actually makes the subscriber system send real email. Needs explicit go-ahead separate from "Full rebuild, go" — ideally test against your own address first.
+2. **Turn on newsletter category preferences** (DM tips / episodes / worldbuilding, etc.)? (Phase 11) Native Jetpack setting exists but is off/empty; no tool here can write to it — 10 minutes in wp-admin → Jetpack → Newsletter settings, or tell me if you find a way to grant write access.
+3. **Is the 3-subscriber list worth engineering effort yet**, or should list growth (promoting `/subscribe/`, maybe reviving the DM Starter Pack idea) come first? (Phase 11)
+4. **Exportable subscriber records / signup-source tracking** — not confirmed possible or impossible with tools available here. (Phase 11) No action needed from you except awareness; flag if you want me to keep digging.
+5. **`/watch/` page's meta description still says "chapter" instead of "Act."** (Phase 6) No tool here can write to AIOSEO's own data table — a ~1-minute fix in wp-admin → AIOSEO's page settings for `/watch/`, or say the word if you'd rather I try a different approach.
+6. **5 unused low-resolution Canva images sitting in the media library** (ids 2440–2444, leftover from the Act 4–9 cover-art work before the switch to vidIQ). Delete them, or leave them?
+7. **Sitewide print-button support** — currently only live on `/campaign-book/` (Phase 10); extending it to every page needs a fresh, careful edit to the sitewide header pattern. Want that done in a future pass?
+
+*(DM Starter Pack is NOT on this list — you already said "leave it out for now," so it stays deferred until you raise it again.)*
+
 ## Already completed (prior session, kept as-is)
 - [x] New page `/lets-talk-lore-blog/` (id 2425) — auto-populated list of all category-1409 Let's Talk Lore episode summaries.
 - [x] `/lets-talk-lore/` episode cards now link to their written summary where one exists, with a secondary "Watch on YouTube" link.
