@@ -6,7 +6,7 @@ Tracks the full-site rebuild described in the "MASTER PROMPT — DUNGEON DOOMHAN
 
 This brief supersedes the earlier, much narrower instruction from the same day ("It's just a look through. The dm tips and lore and other things can stay the same. We need a blog page...") — that work is done (see "Already completed" below) and stays as-is. The new brief asks for a ground-up rebuild: navigation, Act-based campaign structure, full campaign book, graphic novel reader, Aundravan encyclopedia, universal search, session-prep tools, a real subscriber/newsletter system, SEO/AEO/GEO, and a content-automation pipeline — 14 phases, weeks of work, not a single session.
 
-Given CLAUDE.md's standing safety gates (no publishing/scheduling live changes, no spending money, no fabricated verification — all without explicit per-action go-ahead) and the brief's own section 22 ("request approval before... publishing major production changes"), I'm treating **Phases 1–2 (research + audit) as open-ended autonomous work**, and **everything from Phase 4 onward as checkpointed**: I'll come back with concrete direction (visual identity, IA, navigation) before restructuring any live page, rather than silently rebuilding a live, publicly-trafficked business site end to end. Reversible groundwork (this doc, research, content inventory) proceeds without asking.
+Given CLAUDE.md's standing safety gates (no publishing/scheduling live changes, no spending money, no fabricated verification — all without explicit per-action go-ahead) and the brief's own section 22 ("request approval before... publishing major production changes"), Phases 1–2 (research + audit) ran as open-ended autonomous work. For Phase 4+, I asked the user two clarifying questions (which reference model to anchor on; how far to go on the live site without further check-ins) — **answered 2026-12-18: "Critical Role" as the organizing model, and "Full rebuild, go."** That authorizes Phase 4+ structural/visual changes to the live site without a stop-and-ask checkpoint. The only standing exceptions (per CLAUDE.md, unchanged) are: never spend money, never send real email to subscribers, never touch external social accounts, and never claim something is verified without checking — each of those still needs separate explicit go-ahead when it comes up.
 
 ## Already completed (prior session, kept as-is)
 - [x] New page `/lets-talk-lore-blog/` (id 2425) — auto-populated list of all category-1409 Let's Talk Lore episode summaries.
@@ -48,14 +48,20 @@ Status: **not started**
 - [ ] Full export/backup checkpoint before any structural change
 
 ## Phase 4 — Website architecture and visual identity
-Status: **not started — checkpoint before proceeding**
-- [ ] Propose nav IA (Start Here / Campaign / Let's Talk Lore / DM & Player Library / Explore Aundravan)
-- [ ] Propose Act renaming + removal of the chapter-rename JS hack
-- [ ] Propose typography/visual direction (brief wants "cinematic dark fantasy," specific colors/fonts named)
-- [ ] **Get go-ahead before implementing** — this rewrites the site's core template/pattern 1573, which every page depends on
+Status: **first pass live** (2026-12-18), authorized by "Full rebuild, go"
+- [x] Synced pattern 1573 (sitewide header/nav/footer-adjacent pattern) published with: display font swapped Bungee → Anton (sharper, matches the bold thumbnail-text look the user asked for); core background/surface/raise/line colors lightened (`#11140f`→`#1c2117`, `#191d15`→`#262b1d`, `#21261c`→`#2d3320`, `#30372a`→`#3b4330`) site-wide, addressing "the website is a little too dark"
+- [x] Main nav label "Campaign books" → "The Campaign"; campaign rail relabeled "The Campaign" with "Act 1/2/3: Name" link text; "All campaign books" → "All Acts"
+- [x] Removed the client-side JS hack that was actively renaming "Act" labels back to plain chapter names — Acts are now the standing, uncontested terminology
+- [x] Spoiler-guide banner copy updated from "Chapters run in story order..." to "Acts run in story order..."
+- [x] New `.ddg-acts` CSS class added: image-forward Act card with no circled-number badge (direct fix for "I do not like the numbers circled alone"), reusing the existing `--i`/`--p` background-image variable convention
+- [x] `/guides/` (page 1962) rebuilt: heading "Chapters, in story order" → "The Acts, in story order"; all 9 entries now read "Act N: Name" on full-cover-image cards (old `.ddx-steps` circled-number list removed for this page only — the class itself stays available elsewhere); obsolete nth-child image-wiring style block removed since each card now carries its own image inline
+- [x] `/trivium-guide/`, `/artemisian-forest-guide/`, `/shadowhide-realm-guide/` — H1 and breadcrumb updated to "Act 1/2/3: Name" for consistency with the rail and index page
+- [x] Verified live via direct HTTP fetch (not assumed): font, colors, nav/rail labels, spoiler copy, and all Act headings confirmed rendering correctly on all 4 pages
+- [ ] Not yet done: realm-specific background art per Act (skull-centerpiece + desert/underwater/underdark/city motifs the user originally described), nav IA mega-menu dropdowns (Start Here / Campaign / Let's Talk Lore / DM & Player Library / Explore Aundravan as grouped dropdown sections rather than a flat link list), new cover art via Adobe/Canva/vidIQ
+- [ ] Individual chapter sub-pages inside each Act guide (e.g. "Chapter 1: Into the Shadowhide Realm") intentionally left as "Chapter" — those are sub-sections *within* an Act, a different and still-correct use of the word, per the Critical Role model (season → episodes)
 
 ## Phase 5 — Homepage and navigation
-Status: not started — depends on Phase 4 sign-off
+Status: not started — next up
 
 ## Phase 6 — Campaign episodes and guides
 Status: not started
@@ -86,3 +92,5 @@ Status: not started
 
 ## Decisions log
 - 2026-12-18: Treating the full master-prompt brief as superseding the earlier "look through only" scoping, per the user's "you choose." Phases 1–2 proceed without further check-ins; Phase 4+ structural/visual changes to the live site require a go-ahead first.
+- 2026-12-18: User answered the two clarifying questions — "Critical Role" as the organizing model (campaign/season first, episodes within), and "Full rebuild, go." Phase 4+ now proceeds on the live site without a stop-and-ask checkpoint; the standing CLAUDE.md exceptions (money, real email sends, external social account changes, fabricated verification) still apply per-action.
+- 2026-12-18: Phase 4 first pass shipped live: font/color/nav/Act-terminology changes to pattern 1573, and Act-labeled card rebuild of `/guides/` plus the three Act guide pages' headers. All verified live via direct fetch.
