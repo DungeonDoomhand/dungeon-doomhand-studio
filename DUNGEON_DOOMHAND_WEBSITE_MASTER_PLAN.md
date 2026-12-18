@@ -14,11 +14,11 @@ Given CLAUDE.md's standing safety gates (no publishing/scheduling live changes, 
 2. **Turn on newsletter category preferences** (DM tips / episodes / worldbuilding, etc.)? (Phase 11) Native Jetpack setting exists but is off/empty; no tool here can write to it — 10 minutes in wp-admin → Jetpack → Newsletter settings, or tell me if you find a way to grant write access.
 3. **Is the 3-subscriber list worth engineering effort yet**, or should list growth (promoting `/subscribe/`, maybe reviving the DM Starter Pack idea) come first? (Phase 11)
 4. **Exportable subscriber records / signup-source tracking** — not confirmed possible or impossible with tools available here. (Phase 11) No action needed from you except awareness; flag if you want me to keep digging.
-5. **`/watch/` page's meta description still says "chapter" instead of "Act."** (Phase 6) No tool here can write to AIOSEO's own data table — a ~1-minute fix in wp-admin → AIOSEO's page settings for `/watch/`, or say the word if you'd rather I try a different approach.
-6. **5 unused low-resolution Canva images sitting in the media library** (ids 2440–2444, leftover from the Act 4–9 cover-art work before the switch to vidIQ). Delete them, or leave them?
-7. **Sitewide print-button support** — currently only live on `/campaign-book/` (Phase 10); extending it to every page needs a fresh, careful edit to the sitewide header pattern. Want that done in a future pass?
+5. **Sitewide print-button support** — currently only live on `/campaign-book/` (Phase 10); extending it to every page needs a fresh, careful edit to the sitewide header pattern. Want that done in a future pass?
 
-*(DM Starter Pack is NOT on this list — you already said "leave it out for now," so it stays deferred until you raise it again.)*
+**Resolved 2026-12-18, per Spencer's direct answer ("5. Act not chapter. 6. Delete."):**
+- ~~`/watch/` meta description said "chapter"~~ — fixed and verified live. Turned out fixable after all: a newly-discovered tool path, `execute_remote_ability` with AIOSEO's own `remote:aioseo-posts/seo-data-update` ability, can write AIOSEO's title/description/robots/social fields directly — the "no tool can write to AIOSEO" conclusion from Phase 6 was correct for the tools checked at the time, but incomplete. **This changes the Phase 12 (SEO) gap analysis** — AIOSEO data is writable after all, just through this specific ability path, not through `wpcom-content-items-update`'s `meta` field. Logged here so Phase 12's in-flight work picks it up.
+- ~~5 unused low-res Canva images (2440–2444)~~ — deleted (`wpcom-mcp-media-delete`), confirmed removed.
 
 ## Already completed (prior session, kept as-is)
 - [x] New page `/lets-talk-lore-blog/` (id 2425) — auto-populated list of all category-1409 Let's Talk Lore episode summaries.
